@@ -1,0 +1,44 @@
+project:
+  type: website
+
+website:
+  title: "EcoCast Downloads"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Latest
+      - href: archive.qmd
+        text: Archived
+    background: "#276189"
+    logo: "images/noaa_logo.png"
+    logo-alt: "EcoCast Website"
+    logo-href: "https://coastwatch.pfeg.noaa.gov/ecocast/"
+  favicon: "images/favicon.ico"
+  back-to-top-navigation: true
+  page-footer:
+    border: true
+    center:
+      - text: "Website Owner"
+        href: https://www.integratedecosystemassessment.noaa.gov/regions/california-current
+      - text: "NOAA"
+        href: https://www.noaa.gov/
+      - text: "Privacy Policy"
+        href: https://www.noaa.gov/privacy.html
+      - text: "Information Quality"
+        href: https://www.noaa.gov/organization/information-technology/policy-oversight/information-quality
+      - text: "Disclaimer"
+        href: https://www.fisheries.noaa.gov/national/about-us/website-policies-and-disclaimers
+    right:
+      - text: "<img src='/images/logos/doc_logo_black.gif' style='height: 50px; width: auto;'/>"
+        href: https://www.commerce.gov/
+  search: false
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+
+
