@@ -1,8 +1,11 @@
 project:
   type: website
-
+  resources:
+    - "data/product_files_github.json"
+    - "products/**"
+    
 website:
-  title: "EcoCast Downloads"
+  title: "Top Predator Watch Downloads"
   navbar:
     left:
       - href: index.qmd
@@ -11,7 +14,7 @@ website:
         text: Archived
     background: "#276189"
     logo: "images/noaa_logo.png"
-    logo-alt: "EcoCast Website"
+    logo-alt: "Top Predator Watch Website"
     logo-href: "https://coastwatch.pfeg.noaa.gov/ecocast/"
   favicon: "images/favicon.ico"
   back-to-top-navigation: true
@@ -19,7 +22,7 @@ website:
     border: true
     center:
       - text: "Website Owner"
-        href: https://www.integratedecosystemassessment.noaa.gov/regions/california-current
+        href: https://www.fisheries.noaa.gov/about/southwest-fisheries-science-center
       - text: "NOAA"
         href: https://www.noaa.gov/
       - text: "Privacy Policy"
@@ -38,7 +41,7 @@ format:
       - cosmo
       - brand
     css: styles.css
-    toc: true
+    toc: false
 
 
 

@@ -15,6 +15,12 @@ title: "Top Predator Watch Downloads"
 data = FileAttachment("data/product_files_github.json").json()
 categoryKeys = Object.keys(data)
 
+monthNames = ({
+  "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
+  "05": "May", "06": "Jun", "07": "Jul", "08": "Aug",
+  "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec"
+})
+
 mutable selectedCategory = categoryKeys[0]
 ```
 
@@ -22,7 +28,7 @@ mutable selectedCategory = categoryKeys[0]
 
 ```{ojs}
 //| echo: false
-html`<div class="btn-group flex-wrap mb-3" role="group">
+html`<div class="btn-group flex-wrap mb-3" role="group" aria-label="Category selection">
   ${categoryKeys.map(key => {
     const isActive = selectedCategory === key;
     const btn = html`<button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-outline-primary'}">${data[key].label}</button>`;
@@ -35,7 +41,7 @@ html`<div class="btn-group flex-wrap mb-3" role="group">
 ```{ojs}
 //| echo: false
 currentCat = data[selectedCategory]
-yearKeys = currentCat.has_subdirs ? Object.keys(currentCat.years) : []
+yearKeys = currentCat.has_subdirs ? Object.keys(currentCat.years).sort().reverse() : []
 
 mutable selectedYear = null
 setDefaultYear = {
@@ -47,7 +53,7 @@ setDefaultYear = {
 //| echo: false
 yearKeys.length > 0 ? html`
   <p><strong>2. Select a Year:</strong></p>
-  <div class="btn-group flex-wrap mb-4" role="group">
+  <div class="btn-group flex-wrap mb-3" role="group" aria-label="Year selection">
     ${yearKeys.map(yr => {
       const isActive = selectedYear === yr;
       const btn = html`<button type="button" class="btn ${isActive ? 'btn-secondary' : 'btn-outline-secondary'}">${yr}</button>`;
@@ -60,12 +66,40 @@ yearKeys.length > 0 ? html`
 
 ```{ojs}
 //| echo: false
+monthKeys = (currentCat.has_subdirs && selectedYear && currentCat.years[selectedYear])
+  ? Object.keys(currentCat.years[selectedYear].months).sort().reverse()
+  : []
+
+mutable selectedMonth = null
+setDefaultMonth = {
+  mutable selectedMonth = monthKeys.length > 0 ? monthKeys[0] : null;
+}
+```
+
+```{ojs}
+//| echo: false
+monthKeys.length > 0 ? html`
+  <p><strong>3. Select a Month:</strong></p>
+  <div class="btn-group flex-wrap mb-4" role="group" aria-label="Month selection">
+    ${monthKeys.map(mo => {
+      const isActive = selectedMonth === mo;
+      const label = monthNames[mo] ? `${monthNames[mo]}` : mo;
+      const btn = html`<button type="button" class="btn ${isActive ? 'btn-secondary' : 'btn-outline-secondary'}">${label}</button>`;
+      btn.onclick = () => { mutable selectedMonth = mo; };
+      return btn;
+    })}
+  </div>
+` : html``
+```
+
+```{ojs}
+//| echo: false
 activeFolder = currentCat.has_subdirs 
-  ? currentCat.years[selectedYear] 
+  ? currentCat.years[selectedYear]?.months[selectedMonth]
   : currentCat
 
 activeTitle = currentCat.has_subdirs 
-  ? `${currentCat.label} - ${selectedYear}` 
+  ? `${currentCat.label} - ${selectedYear}/${selectedMonth}` 
   : currentCat.label
 
 activeFolder ? html`

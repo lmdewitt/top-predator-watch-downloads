@@ -1,1 +1,50 @@
 /* css styles */
+
+/* Custom style for inactive year buttons */
+.btn-outline-secondary {
+  color: #1b4965;
+  border-color: #276189;
+}
+
+/* Custom style for active or hovered year buttons */
+.btn-secondary,
+.btn-outline-secondary:hover {
+  background-color: #1b4965;
+  border-color: #276189;
+  color: #ffffff;
+}
+
+/* Custom style for inactive category buttons */
+.btn-outline-primary {
+  color: #ffffff;
+  border-color: #276189;
+}
+
+/* Custom style for active or hovered category buttons */
+.btn-primary,
+.btn-outline-primary:hover {
+  background-color: #1b4965;
+  border-color: #276189;
+  color: #ffffff;
+}
+
+/* Custom style for inactive download buttons */
+.btn-outline-success {
+  color: #ffffff;
+  border-color: #276189;
+}
+
+/* Custom style for default, hovered, focused, and active download buttons */
+.btn-success,
+.btn-success:focus,
+.btn-success:active,
+.btn-outline-success:hover {
+  background-color: #0d98ba;
+  border-color: #276189;
+  color: #ffffff;
+}
+
+.btn-success:hover{
+  background-color: #0a7a96;
+}
+
